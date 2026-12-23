@@ -35,8 +35,14 @@ def classify_risk(score):
         return "Low Risk"
 
 students["risk_level"] = students["overall_score"].apply(classify_risk)
+# Calculate key metrics
+total_students = len(students)
 
+high_risk = (students["risk_level"] == "High Risk").sum()
+medium_risk = (students["risk_level"] == "Medium Risk").sum()
+low_risk = (students["risk_level"] == "Low Risk").sum()
 
+# Display KPI cards
 # Display KPI cards
 col1, col2, col3, col4 = st.columns(4)
 
@@ -44,12 +50,3 @@ col1.metric("Total Students", total_students)
 col2.metric("High Risk", high_risk)
 col3.metric("Medium Risk", medium_risk)
 col4.metric("Low Risk", low_risk)
-
-# Risk Distribution Chart
-st.subheader("Student Risk Distribution")
-
-risk_counts = students["risk_level"].value_counts().reindex(
-    ["High Risk", "Medium Risk", "Low Risk"]
-)
-
-st.bar_chart(risk_counts)
