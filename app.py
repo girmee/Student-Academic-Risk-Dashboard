@@ -17,6 +17,11 @@ st.write(
 # Load dataset
 students = pd.read_csv("students.csv")
 
+students.columns = students.columns.str.strip()
+
+st.write("Dataset columns:", students.columns.tolist())
+st.write("Dataset preview:", students.head())
+
 # Classify student risk
 def classify_risk(score):
     if score < 50:
