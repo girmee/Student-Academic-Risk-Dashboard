@@ -15,12 +15,15 @@ st.write(
 )
 
 # Load dataset
+# Load dataset
 students = pd.read_csv("students.csv")
 
-students.columns = students.columns.str.strip()
-
-st.write("Dataset columns:", students.columns.tolist())
-st.write("Dataset preview:", students.head())
+# Calculate overall score
+students["overall_score"] = (
+    students["assignment_avg"] * 0.25
+    + students["midterm_score"] * 0.35
+    + students["final_score"] * 0.40
+).round(2)
 
 # Classify student risk
 def classify_risk(score):
@@ -33,12 +36,6 @@ def classify_risk(score):
 
 students["risk_level"] = students["overall_score"].apply(classify_risk)
 
-# Calculate key metrics
-total_students = len(students)
-
-high_risk = (students["risk_level"] == "High Risk").sum()
-medium_risk = (students["risk_level"] == "Medium Risk").sum()
-low_risk = (students["risk_level"] == "Low Risk").sum()
 
 # Display KPI cards
 col1, col2, col3, col4 = st.columns(4)
