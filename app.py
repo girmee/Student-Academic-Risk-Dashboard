@@ -1,4 +1,3 @@
-
 import streamlit as st
 import pandas as pd
 
@@ -18,6 +17,17 @@ st.write(
 # Load dataset
 students = pd.read_csv("students.csv")
 
+# Classify student risk
+def classify_risk(score):
+    if score < 50:
+        return "High Risk"
+    elif score < 65:
+        return "Medium Risk"
+    else:
+        return "Low Risk"
+
+students["risk_level"] = students["overall_score"].apply(classify_risk)
+
 # Calculate key metrics
 total_students = len(students)
 
@@ -32,3 +42,12 @@ col1.metric("Total Students", total_students)
 col2.metric("High Risk", high_risk)
 col3.metric("Medium Risk", medium_risk)
 col4.metric("Low Risk", low_risk)
+
+# Risk Distribution Chart
+st.subheader("Student Risk Distribution")
+
+risk_counts = students["risk_level"].value_counts().reindex(
+    ["High Risk", "Medium Risk", "Low Risk"]
+)
+
+st.bar_chart(risk_counts)
