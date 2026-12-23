@@ -64,3 +64,11 @@ st.subheader("Average Overall Score by Department")
 department_scores = students.groupby("department")["overall_score"].mean()
 
 st.bar_chart(department_scores)
+# Attendance vs Overall Score
+st.subheader("Attendance vs Overall Score")
+
+st.scatter_chart(
+    students,
+    x="attendance",
+    y="overall_score"
+)
