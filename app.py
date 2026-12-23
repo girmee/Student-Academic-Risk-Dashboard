@@ -58,3 +58,9 @@ risk_counts = students["risk_level"].value_counts().reindex(
 )
 
 st.bar_chart(risk_counts)
+# Average Overall Score by Department
+st.subheader("Average Overall Score by Department")
+
+department_scores = students.groupby("department")["overall_score"].mean()
+
+st.bar_chart(department_scores)
