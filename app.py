@@ -50,3 +50,11 @@ col1.metric("Total Students", total_students)
 col2.metric("High Risk", high_risk)
 col3.metric("Medium Risk", medium_risk)
 col4.metric("Low Risk", low_risk)
+# Risk Distribution Chart
+st.subheader("Student Risk Distribution")
+
+risk_counts = students["risk_level"].value_counts().reindex(
+    ["High Risk", "Medium Risk", "Low Risk"]
+)
+
+st.bar_chart(risk_counts)
